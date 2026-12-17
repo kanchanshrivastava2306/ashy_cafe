@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Menu | AsHy CAFE</title>
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <script src="../JS/site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <h2 class="logo">AsHy <span>CAFE</span></h2>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./menu.html">Menu</a></li>
+          <li><a href="./gallery.html">Gallery</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="page-banner">
+      <h1>Our Delicious Menu</h1>
+      <p>Freshly prepared, specially for you.</p>
+    </section>
+
+    <section class="section featured">
+      <h2 class="section-title">Coffee & Beverages</h2>
+
+      <div class="card-container">
+        <div class="food-card">
+          <img src="../Images/cappuccino.jpg" alt="Cappuccino" />
+          <h3>Cappuccino</h3>
+          <p>Rich espresso with creamy milk.</p>
+          <h4>₹149</h4>
+        </div>
+
+        <div class="food-card">
+          <img src="../Images/coffee.jpg" alt="Cold coffee" />
+          <h3>Cold Coffee</h3>
+          <p>Refreshing chilled coffee.</p>
+          <h4>₹169</h4>
+        </div>
+      </div>
+
+      <h2 class="section-title">Bakery & Snacks</h2>
+
+      <div class="card-container">
+        <div class="food-card">
+          <img src="../Images/croissant.jpg" alt="Croissant" />
+          <h3>Butter Croissant</h3>
+          <p>Freshly baked and crispy.</p>
+          <h4>₹99</h4>
+        </div>
+
+        <div class="food-card">
+          <img src="../Images/sandwich.jpg" alt="Sandwich" />
+          <h3>Veg Sandwich</h3>
+          <p>Fresh vegetables and tasty filling.</p>
+          <h4>₹129</h4>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <h2 class="section-title">Your Order</h2>
+      <div class="order-panel">
+        <p id="cart-empty">
+          Your order is empty. Add something from the menu above.
+        </p>
+        <ul id="cart-items" class="cart-items" aria-live="polite"></ul>
+        <p class="order-total">Total: <strong id="cart-total">₹0</strong></p>
+        <form id="order-form" class="order-form">
+          <label for="customer-name">Your name</label
+          ><input
+            id="customer-name"
+            name="name"
+            required
+            autocomplete="name"
+            placeholder="Enter your name"
+          /><label for="customer-phone">Phone number</label
+          ><input
+            id="customer-phone"
+            name="phone"
+            required
+            type="tel"
+            autocomplete="tel"
+            placeholder="Enter your phone number"
+          /><label for="order-type">Order type</label
+          ><select id="order-type" name="type">
+            <option>Pickup</option>
+            <option>Dine in</option></select
+          ><button class="btn" type="submit">Send order by email</button>
+          <p class="order-note">
+            Your email app will open with the order details ready to send to
+            info@ashycafe.com.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <h2>AsHy CAFE</h2>
+      <nav class="social-links" aria-label="Social media">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-icon-dot" cx="17.5" cy="6.5" r="1"/></svg><span>Instagram</span></a><span aria-hidden="true">·</span>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="facebook-mark" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.8v8h3.2Z"/></svg><span>Facebook</span></a>
+      </nav>
+      <p>© 2026 AsHy CAFE. All Rights Reserved.</p>
+    </footer>
+    <script>
+      const cart = new Map();
+      const rupees = (value) => `₹${value}`;
+      document.querySelectorAll(".food-card").forEach((card) => {
+        const name = card.querySelector("h3").textContent;
+        const price = Number(
+          card.querySelector("h4").textContent.replace(/[^0-9]/g, ""),
+        );
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn add-to-cart";
+        button.textContent = "Add to order";
+        button.addEventListener("click", () => {
+          const item = cart.get(name) || { price, quantity: 0 };
+          item.quantity++;
+          cart.set(name, item);
+          renderCart();
+          document
+            .getElementById("order")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+        card.append(button);
+      });
+      function renderCart() {
+        const list = document.getElementById("cart-items");
+        list.replaceChildren();
+        let total = 0;
+        cart.forEach((item, name) => {
+          total += item.price * item.quantity;
+          const row = document.createElement("li");
+          row.className = "cart-row";
+          const label = document.createElement("span");
+          label.textContent = `${name} · ${rupees(item.price)} each`;
+          const controls = document.createElement("span");
+          controls.className = "cart-controls";
+          const minus = document.createElement("button");
+          minus.type = "button";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", `Remove one ${name}`);
+          minus.onclick = () => {
+            item.quantity--;
+            if (!item.quantity) cart.delete(name);
+            renderCart();
+          };
+          const count = document.createElement("span");
+          count.textContent = item.quantity;
+          const plus = document.createElement("button");
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", `Add one ${name}`);
+          plus.onclick = () => {
+            item.quantity++;
+            renderCart();
+          };
+          controls.append(minus, count, plus);
+          row.append(label, controls);
+          list.append(row);
+        });
+        document.getElementById("cart-total").textContent = rupees(total);
+        document.getElementById("cart-empty").hidden = cart.size > 0;
+      }
+      document
+        .getElementById("order-form")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!cart.size) {
+            alert("Please add at least one item to your order.");
+            return;
+          }
+          const data = new FormData(event.currentTarget);
+          const rows = [...cart].map(
+            ([name, item]) =>
+              `${name} x ${item.quantity} — ${rupees(item.price * item.quantity)}`,
+          );
+          const total = [...cart.values()].reduce(
+            (sum, item) => sum + item.price * item.quantity,
+            0,
+          );
+          const subject = encodeURIComponent(
+            `Cafe order from ${data.get("name")}`,
+          );
+          const body = encodeURIComponent(
+            `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nOrder type: ${data.get("type")}\n\n${rows.join("\n")}\n\nTotal: ${rupees(total)}`,
+          );
+          window.location.href = `mailto:info@ashycafe.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+  </body>
+</html>
